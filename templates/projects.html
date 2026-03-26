@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="nav">
+  <a class="nav-brand" href="/">Research Synthesiser</a>
+  <span style="flex:1"></span>
+  <a class="nav-link" href="/about">About</a>
+  <a class="nav-link" href="/settings">Settings</a>
+</nav>
+
+<div class="main">
+  <div class="page-header-row">
+    <h1>Projects</h1>
+    <button class="btn btn--primary" id="new-project-btn">New Project</button>
+  </div>
+
+  <div id="create-form-wrap" hidden>
+    <div class="card" style="margin-bottom: 1rem;">
+      <form method="POST" action="/projects" class="create-form">
+        <input
+          type="text"
+          name="name"
+          class="input"
+          placeholder="Project name"
+          autofocus
+          required
+        >
+        <button type="submit" class="btn btn--primary">Create</button>
+        <button type="button" class="btn" id="cancel-create-btn">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  {% if projects %}
+  <ul class="project-list">
+    {% for p in projects %}
+    <li class="project-item">
+      <div class="project-info">
+        <div class="project-name-row">
+          <a class="project-name" href="/projects/{{ p.id }}">{{ p.name }}</a>
+        </div>
+        <div class="project-meta">
+          {{ p.created }}
+          {% if p.sources %}
+            · {{ p.sources | length }} source{{ 's' if p.sources | length != 1 }}
+          {% else %}
+            · no sources
+          {% endif %}
+          · {% if p.brief %}<span style="color: var(--accent-green);">brief generated</span>{% else %}no brief{% endif %}
+        </div>
+      </div>
+      <div class="project-actions">
+        <button type="button" class="btn btn--small btn--ghost btn--danger-ghost"
+          data-delete-id="{{ p.id }}"
+          data-delete-name="{{ p.name | e }}">Delete</button>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No projects yet. Create one to get started.</p>
+  {% endif %}
+</div>
+
+<dialog id="delete-dialog" class="confirm-dialog">
+  <p class="dialog-heading">Delete project?</p>
+  <p class="dialog-body" id="delete-dialog-body"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="delete-cancel-btn">Cancel</button>
+    <button type="button" class="btn btn--danger" id="delete-confirm-btn">Delete</button>
+  </div>
+</dialog>
+
+<script>
+  const newBtn = document.getElementById('new-project-btn');
+  const formWrap = document.getElementById('create-form-wrap');
+  const cancelBtn = document.getElementById('cancel-create-btn');
+
+  newBtn.addEventListener('click', () => {
+    formWrap.hidden = false;
+    newBtn.hidden = true;
+    formWrap.querySelector('input[name="name"]').focus();
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    formWrap.hidden = true;
+    newBtn.hidden = false;
+  });
+
+  // Delete confirmation dialog
+  const deleteDialog = document.getElementById('delete-dialog');
+  const deleteDialogBody = document.getElementById('delete-dialog-body');
+  let pendingDeleteId = null;
+
+  document.querySelectorAll('[data-delete-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pendingDeleteId = btn.dataset.deleteId;
+      deleteDialogBody.textContent = `"${btn.dataset.deleteName}" will be permanently deleted.`;
+      deleteDialog.showModal();
+    });
+  });
+
+  document.getElementById('delete-cancel-btn').addEventListener('click', () => {
+    deleteDialog.close();
+    pendingDeleteId = null;
+  });
+
+  document.getElementById('delete-confirm-btn').addEventListener('click', () => {
+    if (!pendingDeleteId) return;
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `/projects/${pendingDeleteId}/delete`;
+    document.body.appendChild(form);
+    form.submit();
+  });
+</script>
+{% endblock %}

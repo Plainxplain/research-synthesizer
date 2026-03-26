@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="nav">
+  <a class="nav-brand" href="/">Research Synthesiser</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-link">Settings</span>
+  <span style="flex:1"></span>
+  <a class="nav-link" href="/about">About</a>
+</nav>
+
+<div class="main">
+  <div class="page-header">
+    <p class="breadcrumb"><a href="/">Projects</a> <span class="crumb-sep">›</span> Settings</p>
+    <h1>Settings</h1>
+  </div>
+
+  <div class="card">
+    <h2>System prompt {% if is_custom %}<span class="badge badge--custom">Custom</span>{% else %}<span class="badge badge--default">Default</span>{% endif %}</h2>
+
+    <form method="POST" action="/settings/save">
+      <textarea
+        name="prompt"
+        class="prompt-textarea"
+        rows="18"
+        spellcheck="false"
+      >{{ prompt }}</textarea>
+      <div class="prompt-card-actions">
+        <button type="submit" class="btn btn--primary">Save</button>
+      </div>
+    </form>
+
+    {% if is_custom %}
+    <form method="POST" action="/settings/reset" style="margin-top: 0.5rem;">
+      <button type="submit" class="btn">Reset to default</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

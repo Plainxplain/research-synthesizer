@@ -1,0 +1,389 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .source-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .source-item:last-child {
+    border-bottom: none;
+  }
+
+  .source-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .source-item--disabled .source-label {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .source-checkbox {
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .source-item--disabled .source-checkbox {
+    cursor: not-allowed;
+  }
+
+  .source-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .source-folder {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .source-size {
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .token-bar-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.5rem 0 0.4rem;
+  }
+
+  .token-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.15s ease, background 0.15s ease;
+    max-width: 100%;
+  }
+
+  .token-bar-fill--warn {
+    background: #f87171;
+  }
+
+  .token-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .token-count {
+    font-family: var(--mono);
+    color: var(--text);
+  }
+
+  .generate-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .brief-card {
+    margin-top: 1.5rem;
+  }
+
+  .brief-body {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .brief-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .brief-source-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .brief-source-list li {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--border);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .btn--loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .vault-folder {
+    margin-bottom: 0.5rem;
+  }
+
+  .vault-folder:last-child {
+    margin-bottom: 0;
+  }
+
+  .vault-folder-summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #aaaaaa;
+    padding: 0.5rem 0 0.3rem;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .vault-folder-summary::-webkit-details-marker { display: none; }
+
+  .vault-folder-summary::before {
+    content: '▸';
+    font-size: 10px;
+    color: #aaaaaa;
+    transition: transform 0.12s ease;
+    display: inline-block;
+  }
+
+  details[open] > .vault-folder-summary::before {
+    transform: rotate(90deg);
+  }
+</style>
+
+<nav class="nav">
+  <a class="nav-brand" href="/">Research Synthesiser</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-link">{{ project.name }}</span>
+  <span style="flex:1"></span>
+  <a class="nav-link" href="/about">About</a>
+  <a class="nav-link" href="/settings">Settings</a>
+</nav>
+
+<div class="main">
+  <div class="page-header">
+    <p class="breadcrumb"><a href="/">Projects</a> <span class="crumb-sep">›</span> {{ project.name }}</p>
+    <h1>{{ project.name }}</h1>
+  </div>
+
+  {% if vault_files %}
+  <div class="card">
+    <h2>Vault files <span style="font-weight:400; text-transform:none; letter-spacing:0;">— <span id="sel-count">0</span> / 5 selected</span></h2>
+    {% for folder_name, files in vault_files | groupby('folder') | sort(attribute='grouper') %}
+    <details class="vault-folder">
+      <summary class="vault-folder-summary">{{ folder_name if folder_name else 'Root' }}</summary>
+      <ul class="source-list">
+        {% for f in files %}
+        <li class="source-item">
+          <label class="source-label">
+            <input
+              type="checkbox"
+              name="sources"
+              value="{{ f.path }}"
+              class="source-checkbox"
+              data-size="{{ f.size }}"
+              {% if f.path in project.sources %}checked{% endif %}
+            >
+            <span class="source-name">{{ f.name }}</span>
+            <span class="source-size">{{ f.size_display }}</span>
+          </label>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Token estimate</h2>
+    <div class="token-row">
+      <span>~<span class="token-count" id="token-count">0</span> tokens</span>
+      <span>limit: {{ "{:,}".format(safe_token_limit) }}</span>
+    </div>
+    <div class="token-bar-track">
+      <div class="token-bar-fill" id="token-bar"></div>
+    </div>
+    <div id="token-warning" class="flash flash--error" hidden>
+      Estimated input exceeds the context limit. Deselect some sources to continue.
+    </div>
+  </div>
+
+  <div class="generate-row">
+    <button type="button" class="btn btn--primary btn--large" id="generate-btn" disabled>
+      {% if project.brief %}Re-generate{% else %}Generate{% endif %}
+    </button>
+    <button type="button" class="btn btn--large" id="save-close-btn">Save &amp; Close</button>
+    <span class="muted" id="generate-hint">Select at least one file to continue.</span>
+  </div>
+
+  {% else %}
+  <div class="card">
+    <p class="muted" style="margin:0;">No markdown files found in the vault.</p>
+  </div>
+  {% endif %}
+
+  <div id="brief-output" {% if not project.brief %}hidden{% endif %}>
+    <div class="card brief-card">
+      <h2 id="brief-title">{{ project.brief.title if project.brief }}</h2>
+      <div id="brief-sources">{% if project.brief %}<ul class="brief-source-list">{% for src in project.sources %}<li>{{ src.split('/')[-1] }}</li>{% endfor %}</ul>{% endif %}</div>
+      <pre class="brief-body" id="brief-body">{{ project.brief.body if project.brief }}</pre>
+      <p class="brief-meta" id="brief-meta">{% if project.brief %}Saved to: {{ project.brief.saved_path }}{% endif %}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MAX_FILES = 5;
+  const SAFE_LIMIT = {{ safe_token_limit }};
+  const PROJECT_ID = {{ project.id | tojson }};
+
+  const checkboxes = Array.from(document.querySelectorAll('.source-checkbox'));
+  const selCountEl = document.getElementById('sel-count');
+  const tokenCountEl = document.getElementById('token-count');
+  const tokenBar = document.getElementById('token-bar');
+  const tokenWarning = document.getElementById('token-warning');
+  const generateBtn = document.getElementById('generate-btn');
+  const generateHint = document.getElementById('generate-hint');
+
+  function update() {
+    const checked = checkboxes.filter(cb => cb.checked);
+    const count = checked.length;
+    const totalChars = checked.reduce((sum, cb) => sum + parseInt(cb.dataset.size, 10), 0);
+    const estTokens = Math.round(totalChars / 4);
+    const overLimit = estTokens > SAFE_LIMIT;
+
+    selCountEl.textContent = count;
+    tokenCountEl.textContent = estTokens.toLocaleString();
+
+    const pct = SAFE_LIMIT > 0 ? Math.min(100, (estTokens / SAFE_LIMIT) * 100) : 0;
+    tokenBar.style.width = pct + '%';
+    tokenBar.classList.toggle('token-bar-fill--warn', overLimit);
+
+    tokenWarning.hidden = !overLimit;
+    generateBtn.disabled = count === 0 || overLimit;
+
+    if (count === 0) {
+      generateHint.textContent = 'Select at least one file to continue.';
+      generateHint.hidden = false;
+    } else if (overLimit) {
+      generateHint.textContent = 'Token limit exceeded.';
+      generateHint.hidden = false;
+    } else {
+      generateHint.hidden = true;
+    }
+
+    checkboxes.forEach(cb => {
+      const item = cb.closest('.source-item');
+      if (!cb.checked) {
+        cb.disabled = count >= MAX_FILES;
+        item.classList.toggle('source-item--disabled', count >= MAX_FILES);
+      } else {
+        cb.disabled = false;
+        item.classList.remove('source-item--disabled');
+      }
+    });
+  }
+
+  checkboxes.forEach(cb => cb.addEventListener('change', update));
+  update();
+
+  document.getElementById('save-close-btn').addEventListener('click', () => {
+    const selected = checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `/projects/${PROJECT_ID}/save`;
+    selected.forEach(src => {
+      const inp = document.createElement('input');
+      inp.type = 'hidden';
+      inp.name = 'sources';
+      inp.value = src;
+      form.appendChild(inp);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  });
+
+  const briefOutput = document.getElementById('brief-output');
+  const briefTitle = document.getElementById('brief-title');
+  const briefSources = document.getElementById('brief-sources');
+  const briefBody = document.getElementById('brief-body');
+  const briefMeta = document.getElementById('brief-meta');
+
+  generateBtn.addEventListener('click', async () => {
+    const selected = checkboxes
+      .filter(cb => cb.checked)
+      .map(cb => cb.value);
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Generating…';
+    generateBtn.classList.add('btn--loading');
+    briefOutput.hidden = true;
+
+    try {
+      const res = await fetch(`/projects/${PROJECT_ID}/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sources: selected }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        alert(data.error || 'Generation failed.');
+        return;
+      }
+
+      briefTitle.textContent = data.title;
+      briefSources.innerHTML = '<ul class="brief-source-list">' + selected.map(src => `<li>${src.split('/').pop()}</li>`).join('') + '</ul>';
+      briefBody.textContent = data.body;
+      briefMeta.textContent = 'Saved to: ' + data.saved_path;
+      briefOutput.hidden = false;
+      generateBtn.textContent = 'Re-generate';
+      briefOutput.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      alert('Request failed: ' + err.message);
+    } finally {
+      generateBtn.classList.remove('btn--loading');
+      update();
+    }
+  });
+</script>
+{% endblock %}
