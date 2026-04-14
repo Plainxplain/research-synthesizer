@@ -8,3 +8,11 @@ dependencies = [
     "python-dotenv",
     "pyyaml",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

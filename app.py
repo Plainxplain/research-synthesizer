@@ -134,6 +134,26 @@ def generate(project_id):
     })
 
 
+@app.route("/extract")
+def extract():
+    return render_template("extract.html")
+
+
+@app.route("/youtube")
+def youtube():
+    return render_template("youtube.html")
+
+
+@app.route("/rss")
+def rss():
+    return render_template("rss.html")
+
+
+@app.route("/feeds")
+def feeds():
+    return render_template("feeds.html")
+
+
 @app.route("/about")
 def about():
     return render_template("about.html")

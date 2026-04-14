@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="nav">
+  <a class="nav-brand" href="/">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Plainxplain" class="nav-logo">
+    <span class="nav-subbrand">Research Synthesiser</span>
+  </a>
+  <span style="flex:1"></span>
+  <a class="nav-link" href="/about">About</a>
+  <a class="nav-link" href="/settings">Settings</a>
+</nav>
+
+<div class="main">
+  <div class="page-header">
+    <h1>RSS Reader</h1>
+    <p class="muted" style="margin: 0.25rem 0 0;">Browse and save articles from your RSS feeds.</p>
+  </div>
+</div>
+{% endblock %}
