@@ -1,13 +1,6 @@
 {% extends "base.html" %}
 
 {% block content %}
-<nav class="nav">
-  <a class="nav-brand" href="/">Research Synthesiser</a>
-  <span style="flex:1"></span>
-  <a class="nav-link" href="/about">About</a>
-  <a class="nav-link" href="/settings">Settings</a>
-</nav>
-
 <div class="main">
   <div class="page-header">
     <h1>About</h1>
@@ -15,28 +8,22 @@
 
   <div class="card">
     <h2>What is Research Synthesiser?</h2>
-    <p>Research Synthesiser takes a collection of source material and distils it into a structured brief. You feed it articles, transcripts, reports — anything saved as markdown in your vault — and it returns a short document that tells you what the sources say, where they agree and disagree, what the core explainer would be, and a few candidate angles you could take.</p>
-    <p>It sits in the middle of a three-app pipeline. Source Manager collects research material from the web. Research Synthesiser thinks about it. Producer turns the thinking into a finished script pack. You don't need all three — each app works on its own — but together they form a complete workflow from intake to output.</p>
+    <p>Research Synthesiser distils source material into a structured brief — what the sources say, where they agree and disagree, what the core explainer would be, and candidate angles to take.</p>
   </div>
 
   <div class="card">
     <h2>How to use it</h2>
-    <p>Create a project and give it a name. Browse your vault and select up to five source files. Click Generate. The app sends your sources to Claude in a single call and saves the resulting brief to the Synthesiser folder in your vault. You can also open the brief in Obsidian.</p>
-    <p>If the brief isn't right, change your sources and generate again. The brief saves as a new file each time.</p>
+    <ol>
+      <li>Create a project and give it a name.</li>
+      <li>Browse your vault and select up to five markdown files.</li>
+      <li>Click Generate. The app sends your sources to Claude in a single call and saves the brief to the Synthesiser folder in your vault.</li>
+      <li>If the brief isn't right, change your sources and generate again. Each generation saves as a new file.</li>
+    </ol>
   </div>
 
   <div class="card">
     <h2>Customising the prompt</h2>
-    <p>The brief's quality depends on the system prompt — the instructions that tell Claude how to read your sources and what to produce. The default prompt is tuned for explainer video production: it looks for a core claim, a common misunderstanding, and narrative angles.</p>
-    <p>You can edit the prompt in Settings. This lets you adapt the Synthesiser to different use cases without changing any code. Some examples:</p>
-    <ul>
-      <li><strong>Podcast prep:</strong> change the prompt to extract talking points, counterarguments, and guest questions instead of video angles</li>
-      <li><strong>Newsletter writing:</strong> ask for a summary, a key takeaway, and a subject line</li>
-      <li><strong>Academic research:</strong> request a literature gap analysis, methodology comparison, and research questions</li>
-      <li><strong>Business briefings:</strong> ask for a situation summary, risk factors, and recommended actions</li>
-      <li><strong>Debate prep:</strong> extract the strongest arguments on each side, common rebuttals, and weak points</li>
-    </ul>
-    <p>The output format stays the same — a markdown file saved to your vault — but what's in it changes based on your prompt.</p>
+    <p>The default prompt is tuned for explainer video production. You can edit it in Settings to adapt the Synthesiser to other use cases — for example, generating a blog post outline instead of a video brief. The output format stays the same — a markdown file saved to your vault — but what's in it changes based on your prompt.</p>
   </div>
 </div>
 {% endblock %}

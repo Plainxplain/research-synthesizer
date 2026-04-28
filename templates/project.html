@@ -162,11 +162,12 @@
   .vault-folder-summary {
     list-style: none;
     cursor: pointer;
+    font-family: var(--font-heading);
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #aaaaaa;
+    letter-spacing: 0.06em;
+    color: var(--muted);
     padding: 0.5rem 0 0.3rem;
     border-bottom: 1px solid var(--border);
     user-select: none;
@@ -180,7 +181,7 @@
   .vault-folder-summary::before {
     content: '▸';
     font-size: 10px;
-    color: #aaaaaa;
+    color: var(--muted);
     transition: transform 0.12s ease;
     display: inline-block;
   }
@@ -189,15 +190,6 @@
     transform: rotate(90deg);
   }
 </style>
-
-<nav class="nav">
-  <a class="nav-brand" href="/">Research Synthesiser</a>
-  <span class="nav-sep">/</span>
-  <span class="nav-link">{{ project.name }}</span>
-  <span style="flex:1"></span>
-  <a class="nav-link" href="/about">About</a>
-  <a class="nav-link" href="/settings">Settings</a>
-</nav>
 
 <div class="main">
   <div class="page-header">

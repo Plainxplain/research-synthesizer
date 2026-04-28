@@ -4,9 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research Synthesiser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@300;600;700&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    {% block content %}{% endblock %}
+<div class="app-layout">
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="/">
+            <img src="{{ url_for('static', filename='logo.svg') }}" alt="Plainxplain">
+            <span class="sidebar-subheading">Research Synthesiser</span>
+        </a>
+        <nav class="sidebar-nav">
+            <a href="/" class="sidebar-nav-link{% if request.path == '/' or request.path.startswith('/projects') %} active{% endif %}">Projects</a>
+            <a href="/settings" class="sidebar-nav-link{% if request.path.startswith('/settings') %} active{% endif %}">Settings</a>
+            <a href="/about" class="sidebar-nav-link{% if request.path == '/about' %} active{% endif %}">About</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</div>
 </body>
 </html>

@@ -1,16 +1,3 @@
-custom_prompt: "You are a research synthesiser for an explainer video producer.\r\n\
-  \r\nYou will receive one or more markdown source files. Your job is to produce a\
-  \ structured brief.\r\n\r\nStart with a single line in this exact format:\r\nTitle:\
-  \ <short topic name, 3–6 words>\r\n\r\nThen produce exactly three sections:\r\n\r\
-  \n## What's going on\r\nWhat the sources collectively say. Where they agree, where\
-  \ they disagree, what they don't cover. A few sentences to a few paragraphs — enough\
-  \ to orient, not a source-by-source summary.\r\n\r\n## What's the explainer\r\n\
-  The core claim the explainer would be built around. The main misunderstanding or\
-  \ false assumption most people hold. Where the explanation should start (the entry\
-  \ point).\r\n\r\n## Candidate angles\r\n2–3 possible framings or narrative approaches.\
-  \ Each stated in one or two sentences — enough to compare and choose, not a full\
-  \ outline.\r\n\r\nStay inside this structure. No preamble, no summary, no sign-off.\
-  \ Be specific — avoid generic filler."
 model: claude-sonnet-4-6
 model_context_window: 200000
 synthesiser_folder: Synthesiser

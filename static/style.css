@@ -1,24 +1,28 @@
-/* Plainxplain Producer — stylesheet */
+/* Research Synthesiser — stylesheet */
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 :root {
-  --bg:             #1e1e1e;
-  --surface:        #2a2a2a;
-  --border:         #3a3a3a;
-  --text:           #e8e8e8;
-  --muted:          #888888;
-  --accent:         #4a7fa5;
-  --accent-hover:   #5a9abf;
+  --bg:             #1E1E1E;
+  --surface:        #262624;
+  --border:         #494947;
+  --text:           #FFFFFF;
+  --muted:          #C9C9C3;
+  --accent:         #7BC1EC;
+  --accent-hover:   #9DE3F1;
+  --btn:            #4F6B70;
+  --btn-hover:      #5c7d82;
+  --highlight:      #FFE82D;
+  --surface-hover:  #2e2e2c;
   --success-bg:     #1a2e1a;
   --success-border: #2d5a2d;
   --error-bg:       #2e1a1a;
   --error-border:   #5a2d2d;
   --radius:         6px;
   --font:           'Inter', system-ui, sans-serif;
-  --font-serif:     'Lora', Georgia, serif;
+  --font-heading:   'Manrope', system-ui, sans-serif;
   --mono:           "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
   --accent-green:       #6b9a7d;
   --accent-green-hover: #82b196;
@@ -27,7 +31,7 @@
 body {
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--text);
   background: var(--bg);
   margin: 0;
@@ -37,40 +41,88 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Nav
+   App shell — sidebar + main content
 --------------------------------------------------------------------------- */
 
-.nav {
-  background: var(--accent);
-  padding: 0 1.5rem;
-  height: 52px;
+.app-layout {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  min-height: 100vh;
 }
 
-.nav-brand {
-  color: #fff;
-  font-weight: 700;
-  font-size: 15px;
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
   text-decoration: none;
+  margin-bottom: 1.75rem;
+}
+
+.sidebar-brand img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.sidebar-wordmark {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  font-size: 1.5rem;
+  color: #C9C9C3;
+  line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
-.nav-sep {
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 14px;
+.sidebar-subheading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7BC1EC;
+  line-height: 1;
 }
 
-.nav-link {
-  color: rgba(255, 255, 255, 0.7);
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sidebar-nav-link {
+  color: #C9C9C3;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 0.95rem;
+  padding: 0.3rem 0;
+  transition: color 0.1s;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #fff;
+.sidebar-nav-link:hover {
+  color: #FFFFFF;
+}
+
+.sidebar-nav-link.active {
+  color: #FFFFFF;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 220px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -135,6 +187,7 @@ body {
 
 .page-header h1 {
   margin: 0.2rem 0 0;
+  font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 700;
 }
@@ -146,12 +199,12 @@ body {
 
 .breadcrumb {
   font-size: 13px;
-  color: #aaaaaa;
+  color: var(--muted);
   margin-bottom: 0.2rem;
 }
 
 .breadcrumb a {
-  color: #aaaaaa;
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -207,10 +260,11 @@ body {
 }
 
 .card h2 {
-  font-size: 14px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--muted);
   margin: 0 0 0.85rem;
 }
@@ -251,18 +305,19 @@ body {
 }
 
 .btn:hover {
-  background: #383838;
+  background: var(--surface-hover);
+  border-color: var(--border);
 }
 
 .btn--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn);
+  border-color: var(--btn);
+  color: var(--text);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--btn-hover);
+  border-color: var(--btn-hover);
 }
 
 .btn--small {
@@ -331,7 +386,7 @@ body {
   background: var(--surface);
   color: var(--text);
   resize: vertical;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .textarea:focus {
@@ -459,7 +514,7 @@ body {
 }
 
 .cleanup-modal {
-  background: var(--card-bg, #2a2a2a);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 2rem 2.5rem;
@@ -498,7 +553,7 @@ body {
 .cleanup-pct {
   text-align: right;
   font-size: 0.85rem;
-  color: var(--text-muted, #888);
+  color: var(--muted);
 }
 
 /* ---------------------------------------------------------------------------
@@ -530,6 +585,7 @@ body {
 }
 
 .project-name {
+  font-family: var(--font-heading);
   font-weight: 600;
   font-size: 15px;
   color: var(--text);
@@ -575,7 +631,7 @@ body {
   border-radius: var(--radius);
   min-width: 120px;
   z-index: 100;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   overflow: hidden;
 }
 
@@ -598,7 +654,7 @@ body {
 }
 
 .menu-item:hover {
-  background: #383838;
+  background: var(--surface-hover);
 }
 
 .menu-item--danger {
@@ -658,7 +714,7 @@ body {
 code {
   font-family: var(--mono);
   font-size: 12px;
-  background: #333333;
+  background: var(--surface-hover);
   padding: 0.1em 0.3em;
   border-radius: 3px;
 }
@@ -672,6 +728,7 @@ pre {
 }
 
 h2 {
+  font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 600;
   margin: 1.5rem 0 0.75rem;
@@ -683,10 +740,11 @@ a {
 
 /* Markdown preview */
 .preview-heading {
-  font-size: 14px;
+  font-family: var(--font-heading);
+  font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--muted);
   margin: 0 0 0.75rem;
 }
@@ -698,6 +756,7 @@ a {
 .preview-body h1,
 .preview-body h2,
 .preview-body h3 {
+  font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 600;
   margin: 1rem 0 0.4rem;
@@ -757,15 +816,15 @@ a {
 
 /* Danger button variants */
 .btn--danger {
-  background: #3a3532;
-  border-color: #4f4a46;
-  color: #b0a89f;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--muted);
 }
 
 .btn--danger:hover {
-  background: #4a4541;
-  border-color: #5f5a55;
-  color: #c8c0b8;
+  background: var(--surface-hover);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 .btn--danger-ghost {
@@ -792,6 +851,7 @@ a {
 }
 
 .dialog-heading {
+  font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 0.6rem;
@@ -828,7 +888,7 @@ a {
   color: var(--text);
   font-family: monospace;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
   padding: 0.75rem;
   resize: vertical;
   margin-bottom: 0.75rem;
@@ -849,11 +909,12 @@ a {
 }
 
 .settings-section-heading {
+  font-family: var(--font-heading);
   margin: 2rem 0 0.75rem;
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 .prompt-card details {
@@ -878,7 +939,7 @@ a {
   line-height: 1;
   transform: rotate(90deg);
   transition: transform 0.15s ease;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 details[open] > .prompt-card-summary::after {
@@ -886,6 +947,7 @@ details[open] > .prompt-card-summary::after {
 }
 
 .prompt-card-title {
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 600;
   display: flex;
@@ -919,9 +981,9 @@ details[open] > .prompt-card-summary::after {
 }
 
 .badge--custom {
-  background: #1e3a5f;
-  color: #93c5fd;
-  border: 1px solid #2563eb;
+  background: rgba(123, 193, 236, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(123, 193, 236, 0.3);
 }
 
 /* Page header row (title + action button on same line) */
@@ -932,81 +994,15 @@ details[open] > .prompt-card-summary::after {
 }
 
 .badge--default {
-  background: #1a2a1a;
-  color: #86efac;
-  border: 1px solid #16a34a;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
 }
 
 .settings-back {
   margin-top: 1.5rem;
 }
 
-/* ---------------------------------------------------------------------------
-   App shell — sidebar + main content
---------------------------------------------------------------------------- */
-
-.app-layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 180px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-.sidebar-header {
-  padding: 1rem 1.25rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.sidebar-logo {
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-  color: var(--accent);
-}
-
-.sidebar-nav {
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem 0;
-}
-
-.sidebar-nav-item {
-  margin: 0;
-}
-
-.sidebar-nav-link {
-  display: block;
-  padding: 0.45rem 1.25rem;
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-  border-left: 2px solid transparent;
-  transition: color 0.1s, border-color 0.1s;
-}
-
-.sidebar-nav-link:hover {
-  color: var(--text);
-}
-
-.sidebar-nav-link.active {
-  color: var(--text);
-  border-left-color: var(--accent);
-}
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 2rem 2.5rem;
-  max-width: 860px;
-}
 
 /* ---------------------------------------------------------------------------
    Project page — header + stage tabs
@@ -1021,6 +1017,7 @@ details[open] > .prompt-card-summary::after {
 }
 
 .project-title {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: 20px;
   font-weight: 700;
@@ -1095,6 +1092,7 @@ details[open] > .prompt-card-summary::after {
 }
 
 .page-header-row h1 {
+  font-family: var(--font-heading);
   margin: 0;
   font-size: 22px;
   font-weight: 700;
@@ -1147,9 +1145,9 @@ details[open] > .prompt-card-summary::after {
 }
 
 .badge--count {
-  background: #1e3050;
-  color: #93c5fd;
-  border: 1px solid #2a4a80;
+  background: rgba(123, 193, 236, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(123, 193, 236, 0.25);
   font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
@@ -1248,14 +1246,14 @@ details[open] > .output-card-summary::after {
 
 /* Badges */
 .badge--idle {
-  background: #1f1f1f;
-  color: #888;
-  border: 1px solid #333;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
 }
 
 .badge--generated {
-  background: #1a2e22;
-  color: #86efac;
+  background: rgba(107, 154, 125, 0.15);
+  color: var(--accent-green-hover);
   border: 1px solid var(--accent-green);
 }
 
@@ -1285,7 +1283,7 @@ details[open] > .output-card-summary::after {
 .preview-body {
   margin-top: 0.75rem;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--text);
   max-height: 400px;
   overflow-y: auto;
@@ -1304,6 +1302,7 @@ details[open] > .output-card-summary::after {
 }
 
 .launch-gate-title {
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text);
@@ -1313,7 +1312,7 @@ details[open] > .output-card-summary::after {
 .launch-gate-msg {
   color: var(--muted);
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.7;
   margin: 0 0 0.5rem;
 }
 
@@ -1348,7 +1347,7 @@ details[open] > .output-card-summary::after {
 
 .settings-tab-btn.active {
   color: var(--text);
-  border-bottom-color: var(--accent-green);
+  border-bottom-color: var(--accent);
   font-weight: 600;
 }
 
@@ -1393,11 +1392,11 @@ details[open] > .output-card-summary::after {
 }
 
 /* ---------------------------------------------------------------------------
-   Project override badge (purple — distinct from Global override blue)
+   Project override badge (teal — distinct from custom/default)
 --------------------------------------------------------------------------- */
 
 .badge--project {
-  background: #2e1a4a;
-  color: #c4b5fd;
-  border: 1px solid #7c3aed;
+  background: rgba(79, 107, 112, 0.2);
+  color: var(--accent-hover);
+  border: 1px solid var(--btn);
 }

@@ -1,6 +1,6 @@
 import os
 import yaml
-from datetime import date
+from datetime import date, datetime
 
 with open("config.yml") as f:
     CONFIG = yaml.safe_load(f)
@@ -140,8 +140,8 @@ def save_brief(frontmatter: str, body: str, title: str) -> str:
     """Save the brief to the Synthesiser folder; return the saved file path."""
     synthesiser_folder = os.path.join(CONFIG["vault_path"], CONFIG["synthesiser_folder"])
     os.makedirs(synthesiser_folder, exist_ok=True)
-    today = str(date.today())
-    filename = f"{today}_{slugify(title)}.md"
+    now = datetime.now()
+    filename = f"{now.strftime('%Y-%m-%d')}_{now.strftime('%H%M')}_{slugify(title)}.md"
     filepath = os.path.join(synthesiser_folder, filename)
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(frontmatter + "\n" + body)
