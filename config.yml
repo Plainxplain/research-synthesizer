@@ -1,4 +1,4 @@
 model: claude-sonnet-4-6
 model_context_window: 200000
 synthesiser_folder: Synthesiser
-vault_path: /mnt/c/Users/lorcan/OneDrive/Documents/Obsidian Vault
+vault_path: /mnt/c/Users/lorca/Documents/Obsidian/obsidian-vault
